@@ -7,7 +7,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/syuilo/aiscript.git"
+		"url": "git+https://github.com/aiscript-dev/aiscript.git"
 	},
 	"homepage": "https://aiscript-dev.github.io/",
 	"bugs": "https://github.com/syuilo/aiscript/issues",
