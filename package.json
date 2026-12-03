@@ -37,20 +37,20 @@
 		"prepublishOnly": "node scripts/check-release.mjs"
 	},
 	"devDependencies": {
-		"@eslint/js": "9.39.5",
-		"@microsoft/api-extractor": "7.60.1",
-		"@types/node": "26.6.6",
+		"@eslint/js": "10.0.1",
+		"@microsoft/api-extractor": "7.60.2",
+		"@types/node": "26.6.11",
 		"@types/seedrandom": "3.0.8",
-		"@vitest/coverage-v8": "5.1.1",
+		"@vitest/coverage-v8": "5.1.2",
 		"chalk": "6.0.1",
-		"eslint": "9.39.5",
+		"eslint": "10.16.0",
 		"eslint-plugin-import": "2.32.0",
 		"eslint-plugin-unused-imports": "4.4.1",
 		"semver": "7.8.6",
 		"ts-node": "10.9.2",
-		"typescript": "5.9.3",
+		"typescript": "7.0.2",
 		"typescript-eslint": "8.74.0",
-		"vitest": "5.1.1"
+		"vitest": "5.1.2"
 	},
 	"dependencies": {
 		"seedrandom": "3.0.5",
