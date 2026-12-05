@@ -1,5 +1,21 @@
 [Read translated version (en)](./translations/en/CHANGELOG.md)
 
+# 1.3.0
+
+- Fix: `Math:gen_rng`の`seed`に`null`を与えてもエラーが発生しない問題を修正
+- Fix: 標準定数`help`の値に含まれるURLを更新
+- Fix: オブジェクトリテラルでキーの重複がエラーになるように修正
+- オブジェクトリテラルとオブジェクトの分割代入構文内で、キーと同名の変数を参照する省略記法を使用できるようになりました。
+	- 例えば`{ hoge }`は`{ hoge: hoge }`と等価です。
+- Fix: **Breaking Change** `Math:gen_rng`の`seed`に`num`を与え、`options.algorithm`に`chacha20`を指定した或いは何も指定しなかった場合、`seed & 255`を内部的に`seed`としてしまう問題を修正。
+	- 関数`Math:gen_rng`の`options.chacha20_number_seed_legacy_behavior`に`true`を指定した場合、修正前の動作をする機能を追加(デフォルト:`false`)。
+	- これらの修正により、同じ`seed`でも修正前と修正後で生成される値が異なるようになります。
+- fix: abortOnError時に空の無限ループが発生する
+- fix: Async:intervalの即時実行時のエラーが補足されない不具合を修正
+- For Hosts: `Interpreter`クラスの`exec`メソッドおよび`execSync`メソッドにオーバーロードを追加しました。第2引数に以下のプロパティをもつオブジェクトを渡すことができるようになります。
+	- `value`: 最後に評価された式の値を返します。
+	- `variables`プロパティ: グローバルスコープの変数の値を返します。
+
 # 1.2.1
 
 - Fix: メタデータ構文や属性、AiSONにラベル付きの式を記述してもエラーが発生しない問題を修正
