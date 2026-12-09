@@ -21,7 +21,7 @@ type AddAssign = NodeBase & {
 };
 
 // @public (undocumented)
-export const AISCRIPT_VERSION: "1.3.0";
+export const AISCRIPT_VERSION: "1.4.0";
 
 // @public (undocumented)
 abstract class AiScriptError extends Error {
