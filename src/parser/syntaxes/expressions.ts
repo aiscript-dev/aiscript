@@ -291,6 +291,34 @@ function parseAtom(s: ITokenStream, isStatic: boolean): Ast.Expression {
 			if (isStatic) break;
 			return parseExprWithLabel(s);
 		}
+		case TokenKind.Plus: {
+			if (!isStatic) break;
+			s.next();
+			if (s.getToken().hasLeftSpacing) {
+				throw new AiScriptSyntaxError('cannot use spaces after sign', s.getPos());
+			}
+			if (s.is(TokenKind.NumberLiteral)) {
+				const expr = parseExpr(s, true);
+				if (expr.type === 'num') {
+					return NODE('num', { value: expr.value }, startPos, expr.loc.end);
+				}
+			}
+			throw unexpectedTokenError(s.getTokenKind(), s.getPos());
+		}
+		case TokenKind.Minus: {
+			if (!isStatic) break;
+			s.next();
+			if (s.getToken().hasLeftSpacing) {
+				throw new AiScriptSyntaxError('cannot use spaces after sign', s.getPos());
+			}
+			if (s.is(TokenKind.NumberLiteral)) {
+				const expr = parseExpr(s, true);
+				if (expr.type === 'num') {
+					return NODE('num', { value: -1 * expr.value }, startPos, expr.loc.end);
+				}
+			}
+			throw unexpectedTokenError(s.getTokenKind(), s.getPos());
+		}
 	}
 	throw unexpectedTokenError(s.getTokenKind(), startPos);
 }
