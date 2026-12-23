@@ -216,6 +216,7 @@ export class Scanner implements ITokenStream {
 					if (!this.stream.eof && (this.stream.char as string) === '*') {
 						this.stream.next();
 						this.skipCommentRange();
+						hasLeftSpacing = true;
 						continue;
 					} else if (!this.stream.eof && (this.stream.char as string) === '/') {
 						this.stream.next();

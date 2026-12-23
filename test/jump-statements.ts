@@ -1571,4 +1571,15 @@ describe('label', () => {
 			new AiScriptSyntaxError('cannot use spaces in a label', { line: 1, column: 20 }),
 		);
 	});
+
+	test.concurrent('invalid comment', async () => {
+		await assert.rejects(
+			() => exe('#/*comment*/l: eval { null }'),
+			new AiScriptSyntaxError('cannot use spaces in a label', { line: 1, column: 13 }),
+		);
+		await assert.rejects(
+			() => exe('#l: eval { break #/*comment*/l }'),
+			new AiScriptSyntaxError('cannot use spaces in a label', { line: 1, column: 30 }),
+		);
+	})
 });
