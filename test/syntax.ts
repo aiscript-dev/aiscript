@@ -2,7 +2,7 @@ import * as assert from 'assert';
 import { describe, expect, test } from 'vitest';
 import { utils } from '../src';
 import { NUM, STR, NULL, ARR, OBJ, BOOL, TRUE, FALSE, ERROR ,FN_NATIVE } from '../src/interpreter/value';
-import { AiScriptRuntimeError, AiScriptUnexpectedEOFError } from '../src/error';
+import { AiScriptRuntimeError, AiScriptSyntaxError, AiScriptUnexpectedEOFError } from '../src/error';
 import { exe, getMeta, eq } from './testutils';
 
 /*
@@ -1210,6 +1210,28 @@ describe('namespace', () => {
 		`);
 		eq(res, STR('kawaii'));
 	});
+
+	test.concurrent('invalid space', async () => {
+		await assert.rejects(
+			() => exe('Foo :bar()'),
+			new AiScriptSyntaxError('Cannot use spaces in a reference.', { line: 1, column: 5 }),
+		);
+		await assert.rejects(
+			() => exe('Foo: bar()'),
+			new AiScriptSyntaxError('Cannot use spaces in a reference.', { line: 1, column: 6 }),
+		);
+	});
+
+	test.concurrent('invalid comment', async () => {
+		await assert.rejects(
+			() => exe('Foo/*comment*/:bar()'),
+			new AiScriptSyntaxError('Cannot use spaces in a reference.', { line: 1, column: 15 }),
+		);
+		await assert.rejects(
+			() => exe('Foo:/*comment*/bar()'),
+			new AiScriptSyntaxError('Cannot use spaces in a reference.', { line: 1, column: 16 }),
+		);
+	});
 });
 
 describe('operators', () => {
@@ -1499,6 +1521,71 @@ describe('Infix expression', () => {
 			`),
 			NUM(3)
 		);
+	});
+});
+
+describe('function call', () => {
+	test.concurrent('simple', async () => {
+		const res = await exe('@(x) { x }(1)');
+		eq(res, NUM(1));
+	});
+
+	test.concurrent('invalid space', async () => {
+		await assert.rejects(
+			() => exe('@(x) { x } (1)'),
+			new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 12 }),
+		);
+	});
+
+	test.concurrent('invalid comment', async () => {
+		await assert.rejects(
+			() => exe('@(x) { x }/*comment*/(1)'),
+			new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 22 }),
+		);
+	});
+});
+
+describe('index access', () => {
+	describe('array', () => {
+		test.concurrent('simple', async () => {
+			const res = await exe('[1][0]');
+			eq(res, NUM(1));
+		});
+
+		test.concurrent('invalid space', async () => {
+			await assert.rejects(
+				() => exe('[1] [0]'),
+				new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 5 }),
+			);
+		});
+
+		test.concurrent('invalid comment', async () => {
+			await assert.rejects(
+				() => exe('[1]/*comment*/[0]'),
+				new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 15 }),
+			);
+		});
+	});
+
+	describe('object', () => {
+		test.concurrent('simple', async () => {
+			const res = await exe('{ a: 1 }["a"]');
+			eq(res, NUM(1));
+		});
+
+		test.concurrent('invalid space', async () => {
+			await assert.rejects(
+				() => exe('{ a: 1 } ["a"]'),
+				new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 10 }),
+			);
+		});
+
+		test.concurrent('invalid comment', async () => {
+			await assert.rejects(
+				() => exe('{ a: 1 }/*comment*/["a"]'),
+				new AiScriptSyntaxError('Multiple statements cannot be placed on a single line.', { line: 1, column: 20 }),
+			);
+		});
 	});
 });
 
