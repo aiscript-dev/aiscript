@@ -2,7 +2,7 @@ import * as assert from 'assert';
 import { describe, expect, test } from 'vitest';
 import { utils } from '../src';
 import { NUM, STR, NULL, ARR, OBJ, BOOL, TRUE, FALSE, ERROR ,FN_NATIVE } from '../src/interpreter/value';
-import { AiScriptRuntimeError, AiScriptUnexpectedEOFError } from '../src/error';
+import { AiScriptRuntimeError, AiScriptSyntaxError, AiScriptUnexpectedEOFError } from '../src/error';
 import { exe, getMeta, eq } from './testutils';
 
 /*
@@ -1020,6 +1020,51 @@ describe('meta', () => {
 			expect(res).toStrictEqual(new Map([
 				['x', 42]
 			]));
+		});
+
+		test.concurrent('number with plus sign', () => {
+			const res = getMeta(`
+			### x +42
+			`);
+			expect(res).toStrictEqual(new Map([
+				['x', 42]
+			]));
+		});
+
+		test.concurrent('number with minus sign', () => {
+			const res = getMeta(`
+			### x -42
+			`);
+			expect(res).toStrictEqual(new Map([
+				['x', -42]
+			]));
+		});
+
+		test.concurrent('number with sign inside object', () => {
+			const res = getMeta(`
+			### x { a: -0.0, b: [+1.1, -2.2]}
+			`);
+			expect(res).toStrictEqual(new Map([
+				['x', { a: -0.0, b: [1.1, -2.2] }]
+			]));
+		});
+
+		test.concurrent('invalid: space after sign', async () => {
+			expect(() => getMeta('### x - 42')).toThrow(
+				new AiScriptSyntaxError('cannot use spaces after sign', { line: 1, column: 9 }),
+			);
+		});
+
+		test.concurrent('invalid: parenthesis after sign', async () => {
+			expect(() => getMeta('### x -(42)')).toThrow(
+				new AiScriptSyntaxError('unexpected token: OpenParen', { line: 1, column: 8 }),
+			);
+		});
+
+		test.concurrent('invalid: sign after sign', async () => {
+			expect(() => getMeta('### x --42')).toThrow(
+				new AiScriptSyntaxError('unexpected token: Minus', { line: 1, column: 8 }),
+			);
 		});
 	});
 

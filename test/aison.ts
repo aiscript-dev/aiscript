@@ -10,6 +10,14 @@ describe('parse', () => {
 		expect(AiSON.parse('42')).toEqual(42);
 	});
 
+	test.concurrent('number with plus sign', () => {
+		expect(AiSON.parse('+42')).toEqual(42);
+	});
+
+	test.concurrent('number with minus sign', () => {
+		expect(AiSON.parse('-42')).toEqual(-42);
+	});
+
 	test.concurrent('bool', () => {
 		expect(AiSON.parse('true')).toEqual(true);
 	});
