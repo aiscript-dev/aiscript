@@ -1567,6 +1567,18 @@ describe('Infix expression', () => {
 			NUM(3)
 		);
 	});
+
+	test.concurrent('dot cannot follow a decimal point', async () => {
+		await expect(() => exe(`
+		<: 1..to_str()
+		`)).rejects.toThrow(AiScriptSyntaxError);
+	});
+
+	test.concurrent('dot following parenthesis after decimal point', async () => {
+		eq(await exe(`
+		<: (1.).to_str()
+		`), STR('1'));
+	});
 });
 
 describe('function call', () => {
